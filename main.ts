@@ -98,14 +98,16 @@ for (let id = 0; id < size; id++) {
   const cnt = eCnt[id];
   if (top.length === 10) {
     const worst = top[9];
-    if (cnt < eCnt[worst]) continue;
-    if (cnt === eCnt[worst] && cmpWord(id, worst) > 0) continue;
+    const worstCnt = eCnt[worst];
+    if (cnt < worstCnt) continue;
+    if (cnt === worstCnt && cmpWord(id, worst) > 0) continue;
   }
   let p = top.length;
   while (p > 0) {
     const prev = top[p - 1];
-    if (eCnt[prev] > cnt) break;
-    if (eCnt[prev] === cnt && cmpWord(prev, id) < 0) break;
+    const prevCnt = eCnt[prev];
+    if (prevCnt > cnt) break;
+    if (prevCnt === cnt && cmpWord(prev, id) < 0) break;
     p--;
   }
   top.splice(p, 0, id);
